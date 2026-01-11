@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}My Books - Book Library{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 style="color: #2d3748;">My Books</h1>
+    <a href="{% url 'book-create' %}" class="btn">+ Add New Book</a>
+</div>
+
+{% if books %}
+    <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <h3>{{ book.title }}</h3>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p><strong>Genre:</strong> {{ book.genre }}</p>
+            <p><strong>Year:</strong> {{ book.publication_year }}</p>
+            <p style="margin-top: 1rem;">{{ book.description|truncatewords:20 }}</p>
+            <div style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                <a href="{% url 'book-detail' book.id %}" class="btn" style="font-size: 0.9rem;">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 3rem; background: #f7fafc; border-radius: 8px;">
+        <p style="font-size: 1.25rem; color: #718096; margin-bottom: 1rem;">No books yet!</p>
+        <a href="{% url 'book-create' %}" class="btn">Add Your First Book</a>
+    </div>
+{% endif %}
+{% endblock %}

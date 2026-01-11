@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ book.title }} - Book Library{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px;">
+    <a href="{% url 'book-index' %}" style="color: #667eea; text-decoration: none; margin-bottom: 1rem; display: inline-block;">← Back to My Books</a>
+    
+    <div style="background: #f7fafc; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
+        <h1 style="color: #2d3748; margin-bottom: 1rem;">{{ book.title }}</h1>
+        <p style="font-size: 1.1rem; color: #718096; margin: 0.5rem 0;"><strong>Author:</strong> {{ book.author }}</p>
+        <p style="font-size: 1.1rem; color: #718096; margin: 0.5rem 0;"><strong>Genre:</strong> {{ book.genre }}</p>
+        <p style="font-size: 1.1rem; color: #718096; margin: 0.5rem 0;"><strong>Publication Year:</strong> {{ book.publication_year }}</p>
+        <p style="margin-top: 1rem; color: #2d3748;">{{ book.description }}</p>
+        
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+            <a href="{% url 'book-update' book.id %}" class="btn">Edit Book</a>
+            <a href="{% url 'book-delete' book.id %}" class="btn btn-danger">Delete Book</a>
+        </div>
+    </div>
+
+    <div>
+        <h2 style="color: #2d3748; margin-bottom: 1rem;">Reviews</h2>
+        
+        <form method="POST" action="{% url 'review-create' book.id %}" style="background: #f7fafc; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+            {% csrf_token %}
+            <h3 style="margin-bottom: 1rem;">Add Your Review</h3>
+            <label for="rating">Rating:</label>
+            <select name="rating" id="rating" required>
+                <option value="">Select a rating</option>
+                <option value="5">5 - Excellent</option>
+                <option value="4">4 - Very Good</option>
+                <option value="3">3 - Good</option>
+                <option value="2">2 - Fair</option>
+                <option value="1">1 - Poor</option>
+            </select>
+            
+            <label for="comment">Comment:</label>
+            <textarea name="comment" id="comment" rows="4" required></textarea>
+            
+            <button type="submit" class="btn" style="margin-top: 1rem;">Submit Review</button>
+        </form>
+
+        {% if book.reviews.all %}
+            {% for review in book.reviews.all %}
+            <div style="background: white; border: 1px solid #e2e8f0; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                <div style="display: flex; justify-content: space-between; align-items: start;">
+                    <div>
+                        <p style="color: #667eea; font-weight: bold;">{{ review.user.username }}</p>
+                        <p style="color: #f6ad55; font-size: 1.1rem; margin: 0.5rem 0;">
+                            {% for i in "12345" %}
+                                {% if forloop.counter <= review.rating %}⭐{% endif %}
+                            {% endfor %}
+                        </p>
+                        <p style="color: #2d3748; margin: 1rem 0;">{{ review.comment }}</p>
+                        <p style="color: #a0aec0; font-size: 0.9rem;">{{ review.created_at|date:"M d, Y" }}</p>
+                    </div>
+                    {% if user == review.user %}
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="{% url 'review-update' book.id review.id %}" class="btn" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">Edit</a>
+                        <a href="{% url 'review-delete' book.id review.id %}" class="btn btn-danger" style="font-size: 0.85rem; padding: 0.4rem 0.8rem;">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p style="color: #718096; text-align: center; padding: 2rem; background: #f7fafc; border-radius: 8px;">No reviews yet. Be the first to review this book!</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

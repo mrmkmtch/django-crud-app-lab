@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Book Library{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h1 style="color: #2d3748; margin-bottom: 2rem; text-align: center;">Login</h1>
+    
+    {% if form.errors %}
+    <div class="alert alert-error">
+        Your username and password didn't match. Please try again.
+    </div>
+    {% endif %}
+    
+    <form method="POST" action="{% url 'login' %}" style="background: #f7fafc; padding: 2rem; border-radius: 8px;">
+        {% csrf_token %}
+        
+        <label for="username">Username:</label>
+        <input type="text" name="username" id="username" required>
+        
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required>
+        
+        <input type="hidden" name="next" value="{{ next }}">
+        
+        <button type="submit" class="btn" style="width: 100%; margin-top: 1.5rem;">Login</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem; color: #718096;">
+        Don't have an account? <a href="{% url 'signup' %}" style="color: #667eea;">Sign up here</a>
+    </p>
+</div>
+{% endblock %}

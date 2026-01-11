@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - Book Library{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 0 auto;">
+    <h1 style="color: #2d3748; margin-bottom: 2rem; text-align: center;">Sign Up</h1>
+    
+    {% if error %}
+    <div class="alert alert-error">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <form method="POST" style="background: #f7fafc; padding: 2rem; border-radius: 8px;">
+        {% csrf_token %}
+        
+        <label for="username">Username:</label>
+        <input type="text" name="username" id="username" required>
+        
+        <label for="password1">Password:</label>
+        <input type="password" name="password1" id="password1" required>
+        
+        <label for="password2">Confirm Password:</label>
+        <input type="password" name="password2" id="password2" required>
+        
+        <button type="submit" class="btn" style="width: 100%; margin-top: 1.5rem;">Sign Up</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1.5rem; color: #718096;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #667eea;">Login here</a>
+    </p>
+</div>
+{% endblock %}
